@@ -126,7 +126,8 @@ def main() -> int:
     if not compiler:
         print("Inno Setup 6 não encontrado.", file=sys.stderr)
         return 2
-    subprocess.run([str(compiler), "/Qp", f"/DVersion={__version__}", f"/DStage={STAGE}", f"/DOutput={BUILD}",
+    subprocess.run([str(compiler), "/Qp", f"/DVersion={__version__}",
+                    f"/DNumericVersion={__version__.split('-')[0]}", f"/DStage={STAGE}", f"/DOutput={BUILD}",
                     str(ROOT / "installer" / "ExileIntegration.iss")], check=True)
     result = BUILD / f"ExileIntegration-{__version__}-instalador.exe"
     print(f"{result}\n{result.stat().st_size / 1e6:.1f} MB, sha256 {hashlib.sha256(result.read_bytes()).hexdigest()}")

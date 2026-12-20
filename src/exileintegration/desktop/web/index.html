@@ -22,7 +22,7 @@
     <div id="pulse" class="pulse">Aguardando a primeira leitura…</div>
     <div class="legend-title">Origem dos dados</div>
     <div id="legend" class="legend"></div>
-    <div class="legend-title">Não afiliado à Grinding Gear Games</div>
+    <div class="disclaimer">Não afiliado à Grinding Gear Games</div>
   </div>
 </aside>
 
@@ -30,22 +30,6 @@
   <section id="painel" class="view active"></section>
   <section id="personagem" class="view">
     <div id="personagem-body"></div>
-    <div class="card">
-      <h2>Itens equipados</h2>
-      <p class="muted">No Path of Building 2, entre com a sua conta em Import/Export Build, importe o personagem com Items and Skills, gere o código em Generate e cole aqui. É uma foto do momento: trocou de equipamento, importe de novo.</p>
-      <textarea id="equip-text" rows="3" placeholder="Cole aqui o código do seu personagem"></textarea>
-      <div class="row"><button id="equip-import" class="primary">Importar itens</button></div>
-      <div id="equip-result" class="result"></div>
-      <div id="equip-list"></div>
-    </div>
-    <div class="card">
-      <h2>Itens para comparar</h2>
-      <p class="muted">No jogo, passe o mouse no item, aperte Ctrl+C e cole aqui, um por vez. Depois, peça à IA para comparar com o que você usa. Ficam guardados os 20 mais recentes.</p>
-      <textarea id="item-text" rows="5" placeholder="Cole aqui o item copiado no jogo"></textarea>
-      <div class="row"><button id="item-add" class="primary">Guardar item</button></div>
-      <div id="item-result" class="result"></div>
-      <div id="item-list"></div>
-    </div>
     <div class="card">
       <div class="card-head">
         <h2>Eventos recentes</h2>
@@ -57,13 +41,32 @@
           <button class="chip" data-type="session">Sessões</button>
         </div>
       </div>
-      <div id="events"></div>
+      <div id="events" class="scroll"></div>
+      <div id="events-note"></div>
     </div>
+    <div id="personagem-areas"></div>
+    <div class="card">
+      <div class="card-head"><h2>Itens equipados</h2><span id="equip-origin"></span></div>
+      <p class="muted">No Path of Building 2, entre com a sua conta em Import/Export Build, importe o personagem com Items and Skills, gere o código em Generate e cole aqui. É uma foto do momento: trocou de equipamento, importe de novo.</p>
+      <textarea id="equip-text" rows="3" placeholder="Cole aqui o código do seu personagem"></textarea>
+      <div class="row"><button id="equip-import" class="primary">Importar itens</button></div>
+      <div id="equip-result" class="result"></div>
+      <div id="equip-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Itens para comparar</h2><span id="item-origin"></span></div>
+      <p class="muted">No jogo, passe o mouse no item, aperte Ctrl+C e cole aqui, um por vez. Depois, peça à IA para comparar com o que você usa. Ficam guardados os 20 mais recentes.</p>
+      <textarea id="item-text" rows="5" placeholder="Cole aqui o item copiado no jogo"></textarea>
+      <div class="row"><button id="item-add" class="primary">Guardar item</button></div>
+      <div id="item-result" class="result"></div>
+      <div id="item-list"></div>
+    </div>
+    <div id="personagem-missing"></div>
   </section>
   <section id="build" class="view">
     <div id="build-body"></div>
     <div class="card">
-      <h2>Importar build do Path of Building 2</h2>
+      <div class="card-head"><h2>Importar build do Path of Building 2</h2></div>
       <p class="muted">No Path of Building, use Exportar &gt; Gerar e cole o código abaixo (ou o XML da build). Nenhum site é acessado: links do pobb.in precisam ser abertos e copiados à mão.</p>
       <textarea id="pob-text" rows="4" placeholder="Cole aqui o código de exportação"></textarea>
       <div class="row">
@@ -75,8 +78,9 @@
     </div>
   </section>
   <section id="config" class="view">
+    <h1>Configurações</h1>
     <div class="card">
-      <h2>Personagem e build</h2>
+      <div class="card-head"><h2>Personagem e build</h2></div>
       <p class="muted">Gravado em <code id="build-file"></code>. O nome do personagem faz a build valer só para ele; deixe em branco para qualquer personagem.</p>
       <div class="form">
         <label>Nome da build<input id="f-name" type="text" maxlength="200"></label>
@@ -92,7 +96,7 @@
       <div id="build-result" class="result"></div>
     </div>
     <div class="card">
-      <h2>Histórico local</h2>
+      <div class="card-head"><h2>Histórico local</h2></div>
       <p class="muted">Guarda neste computador os eventos do seu personagem que já saíram do Client.txt. O arquivo não sai daqui, mas os clientes de IA cadastrados podem receber parte desses eventos nas respostas.</p>
       <div id="history-status"></div>
       <div class="row">
@@ -104,7 +108,12 @@
       <div id="history-result" class="result"></div>
     </div>
     <div class="card">
-      <h2>Bases de dados</h2>
+      <div class="card-head"><h2>Log do jogo</h2></div>
+      <div id="log-status"></div>
+      <p class="muted">Encontrado automaticamente nas bibliotecas da Steam e na pasta padrão da Grinding Gear Games. Para outro caminho, defina a variável de ambiente EXILE_CLIENT_LOG antes de abrir o programa.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Bases de dados</h2></div>
       <p class="muted">De onde vem cada base e se ela corresponde ao jogo instalado. A janela só mostra; a rota da campanha se atualiza por comando, com <code>python -m exileintegration.data_sources atualizar guia</code>.</p>
       <p id="poe2-state" class="muted"></p>
       <div class="row"><button id="poe2-download" class="primary" hidden>Baixar o catálogo (POE2-MCP)</button></div>
@@ -112,7 +121,7 @@
       <div id="bases"></div>
     </div>
     <div class="card">
-      <h2>Clientes de IA</h2>
+      <div class="card-head"><h2>Clientes de IA</h2></div>
       <p class="muted">Cadastra o ExileIntegration nos clientes deste computador. Antes de gravar, a janela mostra o que muda.</p>
       <div id="clients"></div>
       <div id="clients-result" class="result"></div>
@@ -125,15 +134,10 @@
       <div id="clients-manual"></div>
     </div>
     <div class="card">
-      <h2>Privacidade e avisos</h2>
+      <div class="card-head"><h2>Privacidade e avisos</h2></div>
       <p class="muted">O programa lê o log do jogo (Client.txt) neste computador, sem gravar nele, e esta janela não envia seus dados para a internet. Ela só acessa a rede se você pedir para baixar o catálogo, do GitHub.</p>
       <p class="muted">Quando você cadastra um cliente de IA e conversa com ele, o que ele consulta vai para o provedor dessa IA: nome, classe e nível do personagem, áreas, mortes, horários de sessão, a build e os itens que você importou ou colou. Chat e nomes de outros jogadores não são enviados. Para parar, remova o cadastro em Clientes de IA.</p>
       <p class="muted">This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Este produto não é afiliado à Grinding Gear Games nem endossado por ela.</p>
-    </div>
-    <div class="card">
-      <h2>Log do jogo</h2>
-      <div id="log-status"></div>
-      <p class="muted">Encontrado automaticamente nas bibliotecas da Steam e na pasta padrão da Grinding Gear Games. Para outro caminho, defina a variável de ambiente EXILE_CLIENT_LOG antes de abrir o programa.</p>
     </div>
   </section>
 </main>

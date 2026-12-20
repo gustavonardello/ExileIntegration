@@ -10,7 +10,7 @@ This product isn't affiliated with or endorsed by Grinding Gear Games in any way
 
 ## Baixar
 
-**Versão inicial (0.1.0, pré-lançamento).** O instalador para Windows 10 e 11 de 64 bits está em [Releases](https://github.com/gustavonardello/ExileIntegration/releases). O passo a passo está em [docs/INSTALACAO.md](docs/INSTALACAO.md).
+**Versão beta (0.2.0-beta.1, pré-lançamento).** Pode ter falhas, e algo ainda pode mudar até a versão estável. O instalador para Windows 10 e 11 de 64 bits está em [Releases](https://github.com/gustavonardello/ExileIntegration/releases). O passo a passo está em [docs/INSTALACAO.md](docs/INSTALACAO.md).
 
 Limitações conhecidas:
 

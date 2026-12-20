@@ -1,5 +1,5 @@
 ﻿; Instalador do ExileIntegration (Inno Setup 6.4 ou mais novo). Compilado por scripts/build_installer.py, que prepara
-; a pasta Stage e define Version, Stage e Output.
+; a pasta Stage e define Version, NumericVersion, Stage e Output.
 ; Só para o usuário atual: sem administrador, sem PATH, sem serviço e sem nada que inicie com o Windows.
 
 #ifndef Version
@@ -11,7 +11,10 @@ AppId={{7C0B7C1E-4E7B-4B62-9A5D-3F1C52D0A920}
 AppName=ExileIntegration
 AppVersion={#Version}
 AppPublisher=ExileIntegration contributors
-VersionInfoVersion={#Version}
+; O Windows só aceita números aqui; o nome completo da versão vai no texto.
+VersionInfoVersion={#NumericVersion}
+VersionInfoTextVersion={#Version}
+VersionInfoProductTextVersion={#Version}
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible

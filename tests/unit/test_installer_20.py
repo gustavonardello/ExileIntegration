@@ -10,9 +10,11 @@ import json
 import os
 import re
 import tempfile
+import tomllib
 import zipfile
 from unittest import mock
 
+from exileintegration import __version__
 from exileintegration.clients import __main__ as cli
 from exileintegration.clients import desktop_app, extension, setup
 from exileintegration.configuration import paths
@@ -148,7 +150,14 @@ def test_script():
     """O instalador continua sem administrador, sem PATH e fora de AppData."""
     text = (support.ROOT / "installer/ExileIntegration.iss").read_text(encoding="utf-8-sig")
     assert "PrivilegesRequired=lowest" in text and r"DefaultDirName={%USERPROFILE}\ExileIntegration" in text
+    assert "VersionInfoVersion={#NumericVersion}" in text
     assert not re.search(r"^\[(Registry|INI)\]|ChangesEnvironment", text, re.M)
+
+
+def test_version():
+    """Uma versão só, no formato do SemVer; o instalador usa a parte numérica."""
+    project = tomllib.loads((support.ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert project["version"] == __version__ and re.fullmatch(r"\d+\.\d+\.\d+(-beta\.\d+)?", __version__)
 
 
 if __name__ == "__main__":

@@ -16,10 +16,11 @@ const EVENT_NAMES = {
   area: "Área", level: "Nível", death: "Morte", login: "Login", game_opened: "Jogo aberto",
   game_closed: "Jogo fechado", session: "Sessão",
 };
-const BASE_STATES = { current: "Atual", outdated: "Desatualizada", unverified: "Não verificada" };
-const CATALOG_STATES = {
-  current: "conferido com o jogo instalado", outdated: "anterior ao jogo instalado",
-  unverified: "compatibilidade com o jogo instalado não verificada",
+const BASE_STATES = { current: "Atual", outdated: "Desatualizado", unverified: "Não verificado" };
+// Nomes em português das classes que o Path of Building traz em inglês. Sem tradução conferida, fica o original.
+const CLASSES = {
+  Witch: "Bruxa", Warrior: "Guerreiro", Monk: "Monge", Mercenary: "Mercenário", Sorceress: "Feiticeira",
+  Huntress: "Caçadora", Druid: "Druida",
 };
 const SESSION = { in_game: "No jogo", closed: "Jogo fechado", unknown: "Desconhecida" };
 
@@ -51,27 +52,40 @@ function badge(origin) {
 }
 function when(iso) {
   if (!iso) return "—";
-  const d = new Date(iso);
+  const d = new Date(String(iso).replace(/^(\d{4})\/(\d\d)\/(\d\d) /, "$1-$2-$3T"));  // O histórico usa o formato do log.
   if (isNaN(d)) return iso;
   return d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 }
 function areaName(area) {
   if (!area) return null;
   const name = area.name || area.id;
-  return area.level ? `${name} (nível ${area.level})` : name;
+  return area.level ? `${name} (nível\u00a0${area.level})` : name;
 }
 function note(text) { return text ? el("span", { class: "note" }, text) : null; }
+// Texto à esquerda e selo de origem na coluna da direita.
+function sealed(text, origin) { return el("div", { class: "sealed" }, el("span", {}, text), badge(origin)); }
+function heading(text, origin) { return el("h3", {}, el("span", {}, text), badge(origin)); }
+// Linha de habilidade ou suporte: nome numa coluna, etiquetas na outra.
+function skillRow(name, ...labels) { return el("div", { class: "skill" }, el("span", { class: "skill-name" }, name), el("div", {}, labels)); }
+function itemRow(slot, i, ...end) {
+  return el("div", { class: "item" }, el("span", { class: "item-slot" }, slot),
+    el("div", { title: i.text }, el("b", {}, i.name || "?"), note(i.base)), ...end);
+}
+function className(name) { return CLASSES[name] || name || "?"; }
 // Campo no formato do núcleo: {value, origin, note}. show transforma o valor em texto.
 function fv(fieldObj, show = (v) => v) {
   if (!fieldObj) return [el("span", { class: "empty" }, "—")];
   const v = fieldObj.value;
-  const text = v === null || v === undefined ? el("span", { class: "empty" }, "Indisponível") : show(v);
-  return [text, badge(fieldObj.origin), note(fieldObj.note)];
+  if (v === null || v === undefined) return [el("span", { class: "empty" }, ORIGINS.unavailable), note(fieldObj.note)];
+  return [sealed(show(v), fieldObj.origin), note(fieldObj.note)];
 }
 function kv(rows) {
   return el("div", { class: "kv" }, rows.filter(Boolean).map(([k, v]) => [el("div", { class: "k" }, k), el("div", { class: "v" }, v)]));
 }
-function card(title, ...body) { return el("div", { class: "card" }, title ? el("h2", {}, title) : null, ...body); }
+function card(title, ...body) { return sealedCard(title, null, ...body); }
+function sealedCard(title, origin, ...body) {
+  return el("div", { class: "card" }, el("div", { class: "card-head" }, el("h2", {}, title), badge(origin)), ...body);
+}
 function problem(part) {
   if (!part) return "sem resposta";
   if (part.status === "unavailable" || part.status === "error") return part.error || part.status;
@@ -107,15 +121,15 @@ function statusBar(o) {
   const hist = o.history || {};
   const data = o.data || {};
   const chars = o.character || {};
+  const tile = (cls, label, value, detail, title) => el("div", { class: `status ${cls}`, title },
+    el("span", { class: "status-label" }, label), el("b", {}, value), el("span", { class: "status-detail" }, detail));
   return el("div", { class: "status-bar" },
-    el("div", { class: "status " + (log.found ? "good" : "bad"), title: log.path || "" },
-      el("b", {}, "Client.txt: "), log.found ? "encontrado" : (log.error || "não encontrado")),
-    el("div", { class: "status" }, el("b", {}, "Última linha do log: "), when(chars.log_window && chars.log_window.last_entry_at)),
-    el("div", { class: "status " + (hist.enabled ? "good" : "warn") },
-      el("b", {}, "Histórico: "), hist.enabled ? `ligado, ${hist.total ?? "?"} eventos` : "desligado"),
-    el("div", { class: "status " + (data.state === "current" ? "good" : "warn"), title: "Detalhes em Configurações, Bases de dados." },
-      el("b", {}, "Catálogo: "), data.revision ? `${data.revision} (patch ${data.declared_patch}), ${CATALOG_STATES[data.state] || CATALOG_STATES.unverified}` : "indisponível"),
-  );
+    tile(log.found ? "good" : "bad", "Log do jogo", log.found ? "Encontrado" : "Não encontrado", log.found ? "Client.txt" : log.error, log.path),
+    tile("", "Última linha do log", when(chars.log_window && chars.log_window.last_entry_at), "Atualiza a cada 2 s"),
+    tile(hist.enabled ? "good" : "warn", "Histórico local", hist.enabled ? "Ligado" : "Desligado",
+      hist.enabled ? `${hist.total ?? "?"} eventos` : "Ligue em Configurações"),
+    tile(data.state === "current" ? "good" : "warn", "Catálogo", data.revision ? BASE_STATES[data.state] || BASE_STATES.unverified : "Indisponível",
+      data.revision ? `${data.revision} · patch ${data.declared_patch}` : "Veja em Configurações", "Detalhes em Configurações, Bases de dados."));
 }
 
 function characterCard(c) {
@@ -125,10 +139,10 @@ function characterCard(c) {
   const area = c.current_area && c.current_area.value ? ["Área atual", c.current_area] : ["Última área", c.last_area];
   return card("Personagem",
     el("div", { class: "hero" },
-      el("span", { class: "name" }, (ch.name && ch.name.value) || "Personagem não identificado"), badge(ch.name && ch.name.origin),
-      ch.level && ch.level.value ? el("span", { class: "level" }, `Nível ${ch.level.value}`) : null, badge(ch.level && ch.level.origin)),
+      el("span", { class: "name" }, (ch.name && ch.name.value) || "Personagem não identificado"), badge(ch.name && ch.name.value ? ch.name.origin : null)),
     err ? el("div", { class: "alert" }, err) : null,
     kv([
+      ["Nível", fv(ch.level)],
       ["Classe", fv(ch.class_label)],
       [area[0], fv(area[1], areaName)],
       ["Sessão", fv(c.session, (v) => SESSION[v] || v)],
@@ -154,7 +168,7 @@ function campaignCard(p) {
       ["Ato", fv(p.act)],
       ["Posição na rota", fv(p.route_position, (v) => v.title)],
     ]),
-    el("h3", {}, "Objetivos ", badge(p.objectives && p.objectives.origin)),
+    heading("Objetivos", p.objectives && p.objectives.origin),
     objectiveList(p.objectives),
     note(p.objectives && p.objectives.note));
 }
@@ -194,8 +208,8 @@ function renderPersonagem(o) {
     el("div", { class: "grid" },
       card("Identificação", kv([
         ["Nome", fv(ch.name)],
-        ["Classe", fv(ch.class_label)],
         ["Nível", fv(ch.level)],
+        ["Classe", fv(ch.class_label)],
         ["Outros personagens no log", ch.other_characters_in_log ?? "—"],
         ["Build", fv(c.build, (v) => v.name)],
       ])),
@@ -206,14 +220,16 @@ function renderPersonagem(o) {
         ["Mortes na sessão", c.session && c.session.deaths ? fv(c.session.deaths) : "—"],
         ["Área atual", fv(c.current_area, areaName)],
         ["Última área", fv(c.last_area, areaName)],
-      ]))),
-    card("Áreas visitadas",
+      ]))));
+  fill($("personagem-areas"),
+    sealedCard("Áreas visitadas", c.area_history && c.area_history.origin,
       history.length ? el("table", {}, el("tr", {}, el("th", {}, "Quando"), el("th", {}, "Área")),
         history.slice(0, 15).map((h) => el("tr", {}, el("td", { class: "when" }, when(h.entered_at)), el("td", {}, areaName(h.area)))))
         : el("p", { class: "empty" }, "Nenhuma área no log lido."),
-      badge(c.area_history && c.area_history.origin), note(c.area_history && c.area_history.note)),
+      note(c.area_history && c.area_history.note)));
+  fill($("personagem-missing"),
     missing.length ? card("O que o log do jogo não informa",
-      el("p", { class: "muted" }, missing.join(", ") + ". Esses dados não são lidos do jogo e ficam fora do contexto.")) : null);
+      el("p", { class: "muted" }, missing.join(", ").replace(/^./, (t) => t.toUpperCase()) + ". Esses dados não são lidos do jogo e ficam fora do contexto.")) : null);
 }
 
 const SLOTS = {
@@ -229,25 +245,23 @@ async function loadItems() {
   if (err) { fill($("equip-list"), el("p", { class: "empty" }, err)); fill($("item-list")); return; }
   const eq = res.equipped || {}, pasted = res.pasted_items || {};
   const v = eq.value, who = (v && v.character) || {};
+  fill($("equip-origin"), badge(v ? eq.origin : null));
   fill($("equip-list"),
-    v ? el("p", {}, `${who.class || "?"}, nível ${who.level || "?"}, importado em ${when(v.imported_at)} `, badge(eq.origin)) : null,
+    v ? el("p", {}, `${className(who.class)}, nível ${who.level || "?"}, importado em ${when(v.imported_at)}`) : null,
     note(eq.note),
-    v ? el("div", {}, v.items.map((i) => el("div", { class: "skill" },
-      el("span", { class: "skill-name" }, `${SLOTS[i.slot] || i.slot}: ${i.name || "?"}${i.base ? `, ${i.base}` : ""}`),
-      tags([...(i.implicits || []), ...(i.modifiers || [])])))) : null);
-  fill($("item-list"),
-    (pasted.value || []).map((i) => {
+    v ? el("div", { class: "rows" }, v.items.map((i) => itemRow(SLOTS[i.slot] || i.slot, i,
+      el("div", {}, tags([...(i.implicits || []), ...(i.modifiers || [])]))))) : null);
+  fill($("item-origin"), badge(pasted.value ? pasted.origin : null));
+  fill($("item-list"), note(pasted.note),
+    pasted.value ? el("div", { class: "rows" }, pasted.value.map((i) => {
       const button = el("button", {}, "Remover");
       button.addEventListener("click", async () => {
         const done = await call("remove_item", i.id);
         result($("item-result"), done, () => "Item removido.");
         loadItems();
       });
-      return el("div", { class: "skill" }, el("div", { class: "card-head" },
-        el("span", { class: "skill-name", title: i.text }, `${i.name}${i.base ? `, ${i.base}` : ""}`),
-        el("span", { class: "muted" }, when(i.pasted_at)), button));
-    }),
-    pasted.value ? badge(pasted.origin) : null, note(pasted.note));
+      return itemRow(when(i.pasted_at), i, el("div", { class: "item-action" }, button));
+    })) : null);
 }
 
 async function importEquipment() {
@@ -255,7 +269,7 @@ async function importEquipment() {
   button.disabled = true;
   const res = await call("import_equipment", $("equip-text").value);
   button.disabled = false;
-  result($("equip-result"), res, (r) => `${r.count} itens importados: ${r.class || "?"}, nível ${r.level || "?"}.`
+  result($("equip-result"), res, (r) => `${r.count} itens importados: ${className(r.class)}, nível ${r.level || "?"}.`
     + (r.imported_from_account ? "" : " Atenção: não parece um personagem importado da sua conta."));
   if (res.status === "ok") { $("equip-text").value = ""; loadItems(); }
 }
@@ -276,20 +290,21 @@ function eventText(e) {
 async function loadEvents() {
   const res = await call("events", eventType, 40);
   const err = problem(res);
-  if (err) { fill($("events"), el("p", { class: "empty" }, err)); return; }
+  if (err) { fill($("events"), el("p", { class: "empty" }, err)); fill($("events-note")); return; }
   const list = res.events || [];
   fill($("events"),
     list.length ? el("table", {}, el("tr", {}, el("th", {}, "Quando"), el("th", {}, "Evento"), el("th", {}, "Detalhe")),
       list.map((e) => el("tr", {}, el("td", { class: "when" }, when(e.observed_at)),
         el("td", { class: `ev-${e.type}` }, EVENT_NAMES[e.type] || e.type), el("td", {}, eventText(e)))))
-      : el("p", { class: "empty" }, "Nenhum evento desse tipo no log lido."),
-    el("p", { class: "muted" }, `${res.total_in_window ?? 0} eventos no log lido. `, badge(res.origin), note(res.note)));
+      : el("p", { class: "empty" }, "Nenhum evento desse tipo no log lido."));
+  fill($("events-note"), sealed(`${res.total_in_window ?? 0} eventos no log lido.`, res.origin),
+    note(res.note && res.note.replace("inferred_area", "A área ao lado de níveis e mortes")));
 }
 
 // ---------- Build ----------
 function skillList(skills) {
   if (!skills || !skills.length) return el("p", { class: "empty" }, "Nenhuma habilidade.");
-  return el("div", {}, skills.map((s) => el("div", { class: "skill" }, el("span", { class: "skill-name" }, s.name), tags(s.supports))));
+  return el("div", {}, skills.map((s) => skillRow(s.name, tags(s.supports))));
 }
 
 function changesView(ch) {
@@ -299,7 +314,7 @@ function changesView(ch) {
   if (ch.remove_skills && ch.remove_skills.length) parts.push(el("h3", {}, "Habilidades que saem"), el("div", {}, tags(ch.remove_skills, "remove")));
   if (ch.change_supports && ch.change_supports.length) {
     parts.push(el("h3", {}, "Troca de suportes"),
-      el("div", {}, ch.change_supports.map((c) => el("div", { class: "skill" }, el("span", { class: "skill-name" }, c.skill), tags(c.add, "add"), tags(c.remove, "remove")))));
+      el("div", {}, ch.change_supports.map((c) => skillRow(c.skill, tags(c.add, "add"), tags(c.remove, "remove")))));
   }
   if (ch.add_notables && ch.add_notables.length) parts.push(el("h3", {}, "Passivas notáveis novas"), el("div", {}, tags(ch.add_notables, "add")));
   if (ch.remove_notables && ch.remove_notables.length) parts.push(el("h3", {}, "Passivas notáveis que saem"), el("div", {}, tags(ch.remove_notables, "remove")));
@@ -309,7 +324,7 @@ function changesView(ch) {
 
 function recommendedView(r) {
   if (!r) return null;
-  return [el("h3", {}, "Habilidades e suportes ", badge(r.origin)), skillList(r.skills),
+  return [heading("Habilidades e suportes", r.origin), skillList(r.skills),
     r.notables && r.notables.length ? [el("h3", {}, "Passivas notáveis"), el("div", {}, tags(r.notables))] : null,
     r.ascendancy && r.ascendancy.length ? [el("h3", {}, "Ascendência"), el("div", {}, tags(r.ascendancy))] : null];
 }
@@ -320,14 +335,14 @@ function pobView(p) {
   const set = v.skill_set, tree = v.tree;
   return card("Path of Building",
     kv([
-      ["Build", [v.name, badge(p.origin)]],
-      ["Classe / ascendência", `${v.class || "?"} / ${v.ascendancy || "sem ascendência"}`],
+      ["Build", sealed(v.name, p.origin)],
+      ["Classe / ascendência", `${className(v.class)} / ${v.ascendancy || "sem ascendência"}`],
       ["Importada em", when(v.imported_at)],
       tree ? ["Árvore", `${tree.title || "principal"}: ${tree.points} pontos, ${tree.ascendancy_points} de ascendência`] : null,
     ]),
     note(p.note),
     set ? [el("h3", {}, `Gemas: ${set.title || "conjunto ativo"}`),
-      el("div", {}, set.groups.map((g) => el("div", { class: "skill" }, el("span", { class: "skill-name" }, g.skills.join(", ") || g.label || "Grupo"), tags(g.supports))))] : null,
+      el("div", {}, set.groups.map((g) => skillRow(g.skills.join(", ") || g.label || "Grupo", tags(g.supports))))] : null,
     tree && tree.keystones && tree.keystones.length ? [el("h3", {}, "Keystones"), el("div", {}, tags(tree.keystones))] : null,
     tree && tree.notables && tree.notables.length ? [el("h3", {}, "Notáveis"), el("div", {}, tags(tree.notables))] : null);
 }
@@ -355,10 +370,10 @@ function renderBuild(o) {
         ["Ato mais avançado", fv(b.character && b.character.furthest_act)],
       ]))),
     el("div", { class: "grid" },
-      card(cur.value ? `Etapa atual: ${cur.value.position}. ${cur.value.title}` : "Etapa atual",
-        badge(cur.origin), note(cur.note), cur.value ? recommendedView(cur.value.recommended) : null),
-      card(next.value ? `Próxima etapa: ${next.value.position}. ${next.value.title}` : "Próxima etapa",
-        badge(next.origin), note(next.note),
+      sealedCard(cur.value ? `Etapa atual: ${cur.value.position}. ${cur.value.title}` : "Etapa atual", cur.value ? cur.origin : null,
+        note(cur.note), cur.value ? recommendedView(cur.value.recommended) : null),
+      sealedCard(next.value ? `Próxima etapa: ${next.value.position}. ${next.value.title}` : "Próxima etapa", next.value ? next.origin : null,
+        note(next.note),
         next.value ? (next.value.recommended_changes ? changesView(next.value.recommended_changes) : recommendedView(next.value.recommended)) : null)),
     pobView(b.pob));
 }
@@ -383,7 +398,7 @@ function renderSettingsStatus(s) {
   const h = s.history || {};
   fill($("history-status"), kv([
     ["Situação", h.enabled ? "Ligado" : (h.available === false ? "Indisponível" : "Desligado")],
-    h.enabled ? ["Eventos", `${h.total ?? "?"}` + (h.first ? `, de ${h.first} a ${h.last}` : "")] : null,
+    h.enabled ? ["Eventos", `${h.total ?? "?"}` + (h.first ? `, de ${when(h.first)} a ${when(h.last)}` : "")] : null,
     h.enabled ? ["Retenção", `${h.months} meses`] : null,
     h.enabled ? ["Tamanho", `${Math.round((h.bytes || 0) / 1024)} KB`] : null,
     h.path ? ["Arquivo", el("code", {}, h.path)] : null,
@@ -420,7 +435,7 @@ async function importPob() {
   button.disabled = true;
   const res = await call("import_pob", $("pob-text").value, $("pob-name").value, $("pob-replace").checked);
   button.disabled = false;
-  result($("pob-result"), res, (r) => `${r.name}: ${r.class || "?"} / ${r.ascendancy || "sem ascendência"}, `
+  result($("pob-result"), res, (r) => `${r.name}: ${className(r.class)} / ${r.ascendancy || "sem ascendência"}, `
     + `${r.skill_sets} conjunto(s) de gemas e ${r.trees} árvore(s).`
     + (r.unknown_nodes ? ` ${r.unknown_nodes} passivas não estão na base local.` : "")
     + (r.backup ? ` Cópia do anterior: ${r.backup}` : ""));
@@ -455,8 +470,8 @@ async function loadBases() {
   if (problem(res)) { fill($("bases"), el("p", { class: "empty" }, problem(res))); return; }
   const game = res.installed_game || {};
   fill($("bases"),
-    kv([["Jogo instalado", [game.steam_build_id ? `build ${game.steam_build_id}, de ${when(game.updated_at)}` : "Não encontrado",
-      badge(game.origin), note(game.update_pending ? "Há uma atualização pendente na Steam." : null)]]]),
+    kv([["Jogo instalado", [sealed(game.steam_build_id ? `build ${game.steam_build_id}, de ${when(game.updated_at)}` : "Não encontrado",
+      game.steam_build_id ? game.origin : null), note(game.update_pending ? "Há uma atualização pendente na Steam." : null)]]]),
     (res.sources || []).map((s) => el("div", { class: "client" },
       el("div", { class: "client-head" }, el("b", {}, s.name),
         el("span", { class: `tag ${s.state === "current" ? "add" : s.state === "outdated" ? "old" : ""}` }, BASE_STATES[s.state] || s.state)),
@@ -492,14 +507,14 @@ function clientRow(c) {
   return el("div", { class: "client" },
     el("div", { class: "client-head" },
       el("b", {}, c.name),
-      el("span", { class: `tag ${c.state === "ready" ? "add" : ""}` }, CLIENT_STATES[c.state] || c.state)),
+      el("span", { class: `tag ${c.state === "ready" ? "add" : c.state === "outdated" ? "old" : ""}` }, CLIENT_STATES[c.state] || c.state),
+      el("div", { class: "client-actions" },
+        c.state === "not_registered" ? button("Configurar", "primary", () => clientChange(c, "configure")) : null,
+        c.state === "outdated" ? button("Atualizar", "primary", () => clientChange(c, "configure")) : null,
+        registered ? button("Testar", "", () => clientTest(c)) : null,
+        registered ? button("Remover", "danger", () => clientChange(c, "remove")) : null)),
     note(c.detail),
-    (c.entries || []).map((e) => el("div", {}, el("code", {}, e))),
-    el("div", { class: "row" },
-      c.state === "not_registered" ? button("Configurar", "primary", () => clientChange(c, "configure")) : null,
-      c.state === "outdated" ? button("Atualizar", "primary", () => clientChange(c, "configure")) : null,
-      registered ? button("Testar", "", () => clientTest(c)) : null,
-      registered ? button("Remover", "danger", () => clientChange(c, "remove")) : null));
+    (c.entries || []).map((e) => el("div", {}, el("code", {}, e))));
 }
 
 // Um pedido por vez: os botões ficam travados enquanto o cliente responde.

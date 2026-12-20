@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.0-beta.1 — beta, pré-lançamento (20/12/2026)
+
+Primeira beta. Mesmas 12 ferramentas, todas só leitura. Quem tem a 0.1.0 pode instalar por cima: a build, os itens e o histórico ficam.
+
+### Etapa 23 — versão beta (20/12/2026)
+
+- Versões de teste levam o sufixo `-beta.N`. No arquivo do instalador, o Windows mostra também a parte numérica.
+- Continuam valendo as limitações do README: instalador testado em um só computador, sem assinatura digital e sem conferir o WebView2.
+
+### Revisão do layout da janela (20/12/2026)
+
+- Selos de origem numa coluna à direita, espaçamento único, blocos de situação iguais no Painel e cartões em uma coluna com a janela estreita.
+- Nível, datas, classe e situação do catálogo aparecem do mesmo jeito em todas as telas. "Indisponível" não se repete mais.
+- Personagem: eventos logo após a sessão, numa lista com rolagem, e itens em colunas. Configurações: título, log do jogo junto do histórico e privacidade por último.
+- O total do histórico no Painel já inclui os eventos da leitura atual; antes podia ficar uma leitura atrás.
+
 ## 0.1.0 — pré-lançamento (19/12/2026)
 
 ### Etapa 20 — instalador Windows (19/12/2026)

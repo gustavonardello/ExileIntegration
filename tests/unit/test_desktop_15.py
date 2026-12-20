@@ -16,7 +16,7 @@ from exileintegration.builds import pob as pob_plan
 from exileintegration.desktop import api as desktop
 from exileintegration.desktop.api import Api
 from exileintegration.integrations.game_logs import client_log as game_log
-from test_game_log_05 import Log
+from test_game_log_05 import Log, level
 from test_history_12 import History
 from test_pob_13_2 import XML, code
 from test_state_08 import BUILD, PLAY, BuildFile
@@ -102,6 +102,9 @@ def test_history():
         on = api.history_on(6)
         assert on["status"] == "ok" and on["history"]["enabled"] and on["history"]["months"] == 6
         assert on["history"]["total"] > 0
+        with open(os.environ["EXILE_CLIENT_LOG"], "a", encoding="utf-8", newline="") as log:
+            log.write(level("10:05:00", "Alfa", 6) + "\r\n")
+        assert api.overview()["history"]["total"] == on["history"]["total"] + 1, "o Painel mostrou o total de antes da leitura"
         assert api.history_erase()["history"]["total"] == 0
         off = api.history_off()
         assert off["status"] == "ok" and off["history"]["enabled"] is False

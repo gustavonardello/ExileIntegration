@@ -85,10 +85,11 @@ class Api:
 
     def overview(self) -> dict:
         """Tudo que o Painel, o Personagem e a Build mostram, numa leitura só do log."""
-        return {"version": __version__, "log": log_info(), "history": history_info(), "data": data_version(),
-                "character": _safe(game_log.character_context),
+        read = {"character": _safe(game_log.character_context),
                 "campaign": _safe(game_log.campaign_progress),
                 "build": _safe(game_log.build_progress)}
+        # O histórico vem por último: a leitura acima pode acrescentar eventos a ele.
+        return {"version": __version__, "log": log_info(), "data": data_version(), **read, "history": history_info()}
 
     def events(self, event_type: str = "all", limit: int = 30) -> dict:
         if event_type not in EVENT_TYPES:
