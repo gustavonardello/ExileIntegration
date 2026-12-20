@@ -166,6 +166,7 @@ button.danger { border-color: #6b3a30; color: var(--red); }
 .result { margin-bottom: 16px; font-size: 13px; overflow-wrap: anywhere; }
 .result:empty, .row:not(:has(> :not([hidden]))) { display: none; }
 .card:has(> .result:empty:last-child) > :nth-last-child(2) { margin-bottom: 0; }
+#guide-result:not(:empty) { margin-top: 12px; }
 .result.ok { color: var(--green); }
 .result.err { color: var(--red); }
 

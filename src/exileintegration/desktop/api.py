@@ -7,12 +7,12 @@ sempre a pedido de um botão, com cópia do arquivo anterior.
 """
 import json
 import shutil
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from exileintegration import __version__
 from exileintegration.builds import config as build_config
-from exileintegration.builds import pob
+from exileintegration.builds import import_build, plan, pob
 from exileintegration.clients import extension
 from exileintegration.clients import setup as clients
 from exileintegration.configuration import paths
@@ -177,6 +177,47 @@ class Api:
                 "skill_sets": len(plan["skill_sets"]), "trees": len(plan["trees"]),
                 "unknown_nodes": sum(t["unknown_nodes"] for t in plan["trees"]),
                 "backup": str(copy) if copy else None}
+
+    def guide_builds(self) -> dict:
+        """Builds salvas pelo Guia do Exilado neste computador, e se já existe um plano importado."""
+        return _safe(lambda: {
+            "status": "ok", "plan_exists": build_config.build_path().with_name(plan.FILE).is_file(),
+            "builds": [{"id": key, "name": str(b["name"]), "stages": len(b["stages"]),
+                        "at": datetime.fromtimestamp(b["importedAt"] / 1000, timezone.utc).isoformat(timespec="seconds"),
+                        "source": str((b.get("source") or {}).get("kind") or "?")}
+                       for key, b in import_build.saved().items()]})
+
+    def import_guide(self, build_id: str, replace: bool = False) -> dict:
+        """Grava o plano de uma build da lista acima. O id só vale se estiver na lista: não é um caminho."""
+        build = import_build.saved().get(build_id) if isinstance(build_id, str) else None
+        if build is None:
+            return {"status": "error", "error": "build não encontrada no Guia do Exilado"}
+        out = build_config.build_path().with_name(plan.FILE)
+        try:
+            data, unknown = import_build.load(build)
+            text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+            done = {"status": "ok", "name": data["name"], "stages": len(data["stages"]), "unknown_nodes": unknown}
+            if out.is_file() and self._same_plan(out, data):
+                return {**done, "unchanged": True, "backup": None}
+            if out.exists() and not replace:
+                return {"status": "exists", "error": "já existe um plano importado; confirme para trocá-lo"}
+            copy = backup(out)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text, encoding="utf-8")
+        except build_config.BuildInvalid as exc:
+            return {"status": "error", "error": f"build não importada: {exc}"}
+        except OSError as exc:
+            return {"status": "error", "error": f"não foi possível gravar: {exc}"}
+        return {**done, "unchanged": False, "backup": str(copy) if copy else None}
+
+    @staticmethod
+    def _same_plan(path: Path, data: dict) -> bool:
+        """Igual em tudo menos na data da importação."""
+        try:
+            old = json.loads(path.read_text(encoding="utf-8-sig"))
+            return {**old, "imported": {**old["imported"], "at": None}} == {**data, "imported": {**data["imported"], "at": None}}
+        except (OSError, ValueError, KeyError, TypeError):
+            return False
 
     def items(self) -> dict:
         """Itens equipados importados e itens colados, como a ferramenta get_character_items devolve."""

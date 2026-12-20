@@ -4,7 +4,7 @@
 
 - O log do jogo (`Client.txt`), só para leitura. Chat, IPs e nomes de outros jogadores são descartados.
 - Arquivos da Steam que dizem onde o jogo está instalado e qual é o build.
-- A build que você configura ou importa, e os itens que você importa do Path of Building 2 ou cola do jogo. A área de transferência nunca é lida sozinha.
+- A build que você configura ou importa, as builds que o aplicativo Guia do Exilado salvou neste computador, para você escolher uma, e os itens que você importa do Path of Building 2 ou cola do jogo. A área de transferência nunca é lida sozinha.
 
 O programa não lê a memória do jogo, não envia comandos a ele e não altera seus arquivos.
 

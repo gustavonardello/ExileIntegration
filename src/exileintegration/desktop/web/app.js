@@ -177,6 +177,15 @@ function buildSummaryCard(b) {
   const err = problem(b);
   if (err) return card("Build", el("p", { class: "empty" }, err));
   const cur = b.current_stage, next = b.next_stage;
+  // Sem nada configurado, um aviso só, e não o mesmo em cada linha.
+  const parts = [b.build, b.plan, cur, next, b.pob];
+  if (parts.every((p) => !p || p.value === null || p.value === undefined)
+    && new Set(parts.map((p) => (p && p.note) || "")).size === 1) {
+    const button = el("button", { class: "primary" }, "Abrir a tela Build");
+    button.addEventListener("click", () => show("build"));
+    return card("Build", el("p", { class: "empty" }, (b.build && b.build.note) || "Nenhuma build configurada."),
+      el("div", { class: "row" }, button));
+  }
   return card("Build",
     kv([
       ["Build configurada", fv(b.build, (v) => v.name)],
@@ -442,6 +451,36 @@ async function importPob() {
   if (res.status === "ok") { $("pob-text").value = ""; refresh(); }
 }
 
+// ---------- Guia do Exilado ----------
+async function loadGuide() {
+  const res = await call("guide_builds");
+  if (problem(res)) { fill($("guide-list"), el("p", { class: "empty" }, problem(res))); return; }
+  fill($("guide-list"), res.builds.length ? res.builds.map((b) => {
+    const button = el("button", { class: "primary" }, "Importar");
+    button.addEventListener("click", () => importGuide(b, button));
+    return el("div", { class: "client" }, el("div", { class: "client-head" }, el("b", {}, b.name),
+      el("div", { class: "client-actions" }, button)),
+      note([b.source, `${b.stages} etapas`, `salva pelo Guia em ${when(b.at)}`].join(" · ")));
+  }) : el("p", { class: "empty" }, "Nenhuma build salva pelo Guia do Exilado neste computador."));
+}
+
+async function importGuide(b, button) {
+  button.disabled = true;
+  let res = await call("import_guide", b.id);
+  if (res.status === "exists") {
+    if (!(await confirmBox(`Trocar o plano atual por "${b.name}"? O atual fica guardado numa cópia.`))) {
+      button.disabled = false;
+      return;
+    }
+    res = await call("import_guide", b.id, true);
+  }
+  button.disabled = false;
+  result($("guide-result"), res, (r) => (r.unchanged ? `${r.name}: o plano já é igual ao do Guia.` : `${r.name}: ${r.stages} etapas importadas.`)
+    + (r.unknown_nodes ? ` ${r.unknown_nodes} passivas não estão na base local.` : "")
+    + (r.backup ? ` Cópia do anterior: ${r.backup}` : ""));
+  if (res.status === "ok") refresh();
+}
+
 // ---------- Catálogo (POE2-MCP) ----------
 async function loadPoe2() {
   const res = await call("poe2_status");
@@ -582,6 +621,7 @@ function show(tab) {
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === tab));
   if (tab === "config") { loadSettings(); loadPoe2(); loadBases(); loadClients(); }
+  if (tab === "build") loadGuide();
   render();
   if (tab === "personagem") { loadEvents(); loadItems(); }
 }
@@ -597,6 +637,7 @@ function start() {
   $("save-build").addEventListener("click", saveBuild);
   $("reload-build").addEventListener("click", () => { $("build-result").textContent = ""; loadSettings(); });
   $("pob-import").addEventListener("click", importPob);
+  $("guide-reload").addEventListener("click", loadGuide);
   $("equip-import").addEventListener("click", importEquipment);
   $("item-add").addEventListener("click", addItem);
   $("poe2-download").addEventListener("click", downloadPoe2);

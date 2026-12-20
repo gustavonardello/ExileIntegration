@@ -10,7 +10,7 @@ This product isn't affiliated with or endorsed by Grinding Gear Games in any way
 
 ## Baixar
 
-**Versão beta (0.2.0-beta.1, pré-lançamento).** Pode ter falhas, e algo ainda pode mudar até a versão estável. O instalador para Windows 10 e 11 de 64 bits está em [Releases](https://github.com/gustavonardello/ExileIntegration/releases). O passo a passo está em [docs/INSTALACAO.md](docs/INSTALACAO.md).
+**Versão beta (0.2.0-beta.2, pré-lançamento).** Pode ter falhas, e algo ainda pode mudar até a versão estável. O instalador para Windows 10 e 11 de 64 bits está em [Releases](https://github.com/gustavonardello/ExileIntegration/releases). O passo a passo está em [docs/INSTALACAO.md](docs/INSTALACAO.md).
 
 Limitações conhecidas:
 
@@ -61,7 +61,7 @@ Abrir a interface gráfica (Painel, Personagem, Build e Configurações; requer 
 .\.venv\Scripts\python.exe -m exileintegration.desktop
 ```
 
-Importar uma build do Path of Building ou do Guia do Exilado:
+Importar uma build do Path of Building ou do Guia do Exilado, pela tela Build ou por comando:
 
 ```powershell
 .\.venv\Scripts\python.exe -m exileintegration.builds.import_pob codigo.txt --nome "Minha build"

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "exileintegration"
-version = "0.2.0-beta.1"
+version = "0.2.0-beta.2"
 description = "Gateway MCP local e somente leitura que dá contexto do Path of Exile 2 a assistentes de IA."
 readme = "README.md"
 requires-python = ">=3.13"

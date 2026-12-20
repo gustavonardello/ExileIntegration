@@ -1,21 +1,39 @@
 """Gera build_stages.json a partir de uma build já importada no Guia do Exilado.
 
 Uso: python -m exileintegration.builds.import_build ARQUIVO_DO_GUIA [--substituir]
-O Guia guarda suas builds em %APPDATA%/guia-do-exilado/follow. Só lê esse arquivo: não acessa
+A janela faz o mesmo, na tela Build. O Guia guarda suas builds em %APPDATA%/guia-do-exilado/follow. Só lê esse arquivo: não acessa
 nenhum site. Anotações e itens do autor ficam de fora.
 """
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from exileintegration.builds.config import build_path
+from exileintegration.builds.config import BuildInvalid, build_path, read_json
 from exileintegration.builds.plan import FILE, parse_plan
 from exileintegration.configuration import paths
 
 TREE = paths.PASSIVE_TREE
+MAX_BYTES = 5_000_000
 RE_ENDGAME = re.compile(r"end\s*game|atlas|\bmaps?\b|mapping", re.I)
+
+
+def saved() -> dict[str, dict]:
+    """Builds que o usuário importou no Guia, por nome de arquivo; a salva por último vem primeiro.
+
+    O Guia pode atualizar a build sem mudar importedAt; por isso a data usada é a do arquivo.
+    """
+    out = {}
+    for path in (Path(os.environ.get("APPDATA") or "nao-existe") / "guia-do-exilado" / "follow").glob("*.json"):
+        try:
+            build, at = read_json(path, MAX_BYTES), path.stat().st_mtime
+        except (BuildInvalid, OSError):
+            continue  # Outro tipo de arquivo, ou apagado agora: não é uma build que dê para oferecer.
+        if build.get("format") == 1 and isinstance(build.get("stages"), list):
+            out[path.stem] = {**build, "importedAt": int(at * 1000)}
+    return dict(sorted(out.items(), key=lambda pair: pair[1]["importedAt"], reverse=True))
 
 
 def passive_names(tree: dict) -> dict[int, tuple[str, str]]:
@@ -30,7 +48,7 @@ def passive_names(tree: dict) -> dict[int, tuple[str, str]]:
 
 def convert(build: dict, names: dict[int, tuple[str, str]]) -> dict:
     if build.get("format") != 1:
-        raise SystemExit("formato de build do Guia desconhecido")
+        raise BuildInvalid("formato de build do Guia desconhecido")
     stages, endgame = [], False
     for source in build["stages"]:
         if source.get("skipped"):
@@ -63,6 +81,21 @@ def convert(build: dict, names: dict[int, tuple[str, str]]) -> dict:
     return {"name": build["name"], "imported": imported, "stages": stages}
 
 
+def load(build: dict) -> tuple[dict, int]:
+    """O plano pronto para gravar e quantas passivas não estão na base local. BuildInvalid se não servir."""
+    try:
+        tree = json.loads(TREE.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise BuildInvalid("o catálogo (POE2-MCP) não está disponível; baixe-o em Configurações, Bases de dados") from exc
+    try:
+        data = convert(build, passive_names(tree))
+        used = {n for s in build["stages"] for n in (s.get("tree") or {}).get("nodes", [])}
+    except (KeyError, TypeError, AttributeError, ValueError, OverflowError, OSError) as exc:
+        raise BuildInvalid("formato de build do Guia desconhecido") from exc
+    parse_plan(data)  # O mesmo controle da leitura, antes de gravar.
+    return data, len(used - {node["node_id"] for node in tree["nodes"].values()})
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     args = [a for a in sys.argv[1:] if a != "--substituir"]
@@ -71,16 +104,16 @@ def main():
     out = build_path().with_name(FILE)
     if out.exists() and "--substituir" not in sys.argv:
         raise SystemExit(f"{FILE} já existe; use --substituir para trocá-lo")
-    tree = json.loads(TREE.read_text(encoding="utf-8"))
-    build = json.loads(Path(args[0]).read_text(encoding="utf-8"))
-    data = convert(build, passive_names(tree))
-    parse_plan(data)  # O mesmo controle da leitura, antes de gravar.
+    try:
+        data, unknown = load(read_json(Path(args[0]), MAX_BYTES))
+    except FileNotFoundError:
+        raise SystemExit("arquivo não encontrado") from None
+    except BuildInvalid as exc:
+        raise SystemExit(str(exc)) from None
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    known = {node["node_id"] for node in tree["nodes"].values()}
-    unknown = {n for s in build["stages"] for n in (s.get("tree") or {}).get("nodes", [])} - known
     if unknown:
-        print(f"Aviso: {len(unknown)} passivas não estão na base local e ficaram de fora")
+        print(f"Aviso: {unknown} passivas não estão na base local e ficaram de fora")
     print(f"{data['name']}: {len(data['stages'])} etapas gravadas em {FILE}")
 
 

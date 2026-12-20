@@ -11,7 +11,11 @@ import support  # noqa: E402  (src/, scripts/ e pastas de testes no sys.path)
 import json
 import os
 import re
+import tempfile
+from unittest import mock
 
+from exileintegration.builds import import_build
+from exileintegration.builds import plan as stages
 from exileintegration.builds import pob as pob_plan
 from exileintegration.desktop import api as desktop
 from exileintegration.desktop.api import Api
@@ -91,6 +95,47 @@ def test_import_pob():
         again = api.import_pob(code(XML), "", True)
         assert again["status"] == "ok" and Path(again["backup"]).is_file()
         assert json.loads(out.read_text(encoding="utf-8"))["name"] == "Build do Path of Building"
+
+
+def test_import_guide():
+    """A janela só oferece e só aceita builds da pasta do Guia; o plano anterior vira cópia."""
+    def build(name, *titles):
+        return {"format": 1, "name": name, "importedAt": 1, "source": {"kind": "mobalytics", "url": "https://exemplo.test/b"},
+                "stages": [{"title": t, "act": n, "groups": [{"gems": [{"name": "Contagion", "support": False}]}],
+                            "tree": {"nodes": [1, 99]}} for n, t in enumerate(titles, 1)]}
+
+    tree = {"nodes": {"a": {"node_id": 1, "name": "Void", "is_notable": True, "is_keystone": False, "ascendancy_id": ""}}}
+    with BuildFile(BUILD) as path, tempfile.TemporaryDirectory() as base:
+        api, out = Api(), path.with_name(stages.FILE)
+        tree_file = Path(base) / "tree.json"
+        tree_file.write_text(json.dumps(tree), encoding="utf-8")
+        with mock.patch.dict(os.environ, {"APPDATA": base}), mock.patch.object(import_build, "TREE", tree_file):
+            assert api.guide_builds() == {"status": "ok", "plan_exists": False, "builds": []}
+            folder = Path(base) / "guia-do-exilado" / "follow"
+            folder.mkdir(parents=True)
+            save = lambda name, data, at: ((folder / name).write_text(json.dumps(data), encoding="utf-8"),
+                                           os.utime(folder / name, (at, at)))
+            save("velha.json", build("Velha", "ACT 1"), 1000)
+            save("nova.json", build("Nova", "ACT 1", "ACT 2"), 2000)
+            save("outra.json", {"name": "x", "format": 2, "stages": []}, 3000)
+            save("torta.json", {"name": "Torta", "format": 1, "stages": [{"title": "sem grupos"}]}, 500)
+            (folder / "lixo.json").write_text("{", encoding="utf-8")
+            listed = roundtrip(api.guide_builds())["builds"]
+            assert [(b["id"], b["stages"]) for b in listed] == [("nova", 2), ("velha", 1), ("torta", 1)]
+            for bad in ("../velha", "outra", "lixo", str(folder / "nova"), "", None, ["nova"]):
+                assert api.import_guide(bad)["status"] == "error", bad
+            assert "desconhecido" in api.import_guide("torta")["error"] and not out.exists()
+            res = roundtrip(api.import_guide("velha"))
+            assert (res["status"], res["stages"], res["unknown_nodes"], res["backup"]) == ("ok", 1, 1, None)
+            before = out.read_bytes()
+            os.utime(folder / "velha.json", (5000, 5000))
+            assert api.import_guide("velha")["unchanged"] and out.read_bytes() == before
+            assert api.import_guide("nova")["status"] == "exists" and out.read_bytes() == before
+            res = api.import_guide("nova", True)
+            assert res["status"] == "ok" and Path(res["backup"]).read_bytes() == before
+            assert json.loads(out.read_text(encoding="utf-8"))["name"] == "Nova"
+            with mock.patch.object(import_build, "TREE", Path(base) / "nada.json"):
+                assert "catálogo" in api.import_guide("velha", True)["error"]
 
 
 def test_history():

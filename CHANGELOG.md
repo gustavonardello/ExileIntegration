@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-beta.2 — beta, pré-lançamento (20/12/2026)
+
+- Tela Build: botão para importar uma build salva pelo aplicativo Guia do Exilado, sem código e sem comando. Serve para as da Mobalytics. Só lê o arquivo local; o plano anterior fica numa cópia.
+- Painel: sem build, aparece um aviso só, com atalho para a tela Build, em vez do mesmo aviso em cada linha.
+- Continuam 12 ferramentas, todas só leitura.
+
 ## 0.2.0-beta.1 — beta, pré-lançamento (20/12/2026)
 
 Primeira beta. Mesmas 12 ferramentas, todas só leitura. Quem tem a 0.1.0 pode instalar por cima: a build, os itens e o histórico ficam.
