@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exileintegration"
+version = "0.1.0"
+description = "Gateway MCP local e somente leitura que dá contexto do Path of Exile 2 a assistentes de IA."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+# O que o código importa diretamente. A lista completa, com hashes, está em requirements/.
+dependencies = [
+    "mcp==1.30.0",
+    "anyio==4.16.0",
+    "pydantic==2.14.4",
+    "uvicorn==0.58.0",
+]
+
+[project.optional-dependencies]
+# Interface gráfica (Etapa 15): python -m exileintegration.desktop. Usa o WebView2 do Windows.
+desktop = [
+    "pywebview==6.2.1",
+]
+
+[project.scripts]
+exileintegration = "exileintegration.mcp.server.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"exileintegration.campaign" = ["data/*.json"]
+"exileintegration.catalog" = ["data/*.json"]
+"exileintegration.desktop" = ["web/*"]
+"exileintegration.integrations.poe2_mcp" = ["manifest.json"]

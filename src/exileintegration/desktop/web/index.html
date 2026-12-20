@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>ExileIntegration</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand">
+    <div class="brand-name">ExileIntegration</div>
+    <div class="brand-sub" id="version">Path of Exile 2</div>
+  </div>
+  <nav>
+    <button class="tab active" data-tab="painel">Painel</button>
+    <button class="tab" data-tab="personagem">Personagem</button>
+    <button class="tab" data-tab="build">Build</button>
+    <button class="tab" data-tab="config">Configurações</button>
+  </nav>
+  <div class="side-foot">
+    <div id="pulse" class="pulse">Aguardando a primeira leitura…</div>
+    <div class="legend-title">Origem dos dados</div>
+    <div id="legend" class="legend"></div>
+    <div class="legend-title">Não afiliado à Grinding Gear Games</div>
+  </div>
+</aside>
+
+<main>
+  <section id="painel" class="view active"></section>
+  <section id="personagem" class="view">
+    <div id="personagem-body"></div>
+    <div class="card">
+      <h2>Itens equipados</h2>
+      <p class="muted">No Path of Building 2, entre com a sua conta em Import/Export Build, importe o personagem com Items and Skills, gere o código em Generate e cole aqui. É uma foto do momento: trocou de equipamento, importe de novo.</p>
+      <textarea id="equip-text" rows="3" placeholder="Cole aqui o código do seu personagem"></textarea>
+      <div class="row"><button id="equip-import" class="primary">Importar itens</button></div>
+      <div id="equip-result" class="result"></div>
+      <div id="equip-list"></div>
+    </div>
+    <div class="card">
+      <h2>Itens para comparar</h2>
+      <p class="muted">No jogo, passe o mouse no item, aperte Ctrl+C e cole aqui, um por vez. Depois, peça à IA para comparar com o que você usa. Ficam guardados os 20 mais recentes.</p>
+      <textarea id="item-text" rows="5" placeholder="Cole aqui o item copiado no jogo"></textarea>
+      <div class="row"><button id="item-add" class="primary">Guardar item</button></div>
+      <div id="item-result" class="result"></div>
+      <div id="item-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>Eventos recentes</h2>
+        <div class="filters" id="filters">
+          <button class="chip active" data-type="all">Todos</button>
+          <button class="chip" data-type="area">Áreas</button>
+          <button class="chip" data-type="level">Níveis</button>
+          <button class="chip" data-type="death">Mortes</button>
+          <button class="chip" data-type="session">Sessões</button>
+        </div>
+      </div>
+      <div id="events"></div>
+    </div>
+  </section>
+  <section id="build" class="view">
+    <div id="build-body"></div>
+    <div class="card">
+      <h2>Importar build do Path of Building 2</h2>
+      <p class="muted">No Path of Building, use Exportar &gt; Gerar e cole o código abaixo (ou o XML da build). Nenhum site é acessado: links do pobb.in precisam ser abertos e copiados à mão.</p>
+      <textarea id="pob-text" rows="4" placeholder="Cole aqui o código de exportação"></textarea>
+      <div class="row">
+        <input id="pob-name" type="text" maxlength="120" placeholder="Nome da build (opcional)">
+        <label class="check"><input id="pob-replace" type="checkbox"> Substituir a build importada</label>
+        <button id="pob-import" class="primary">Importar</button>
+      </div>
+      <div id="pob-result" class="result"></div>
+    </div>
+  </section>
+  <section id="config" class="view">
+    <div class="card">
+      <h2>Personagem e build</h2>
+      <p class="muted">Gravado em <code id="build-file"></code>. O nome do personagem faz a build valer só para ele; deixe em branco para qualquer personagem.</p>
+      <div class="form">
+        <label>Nome da build<input id="f-name" type="text" maxlength="200"></label>
+        <label>Personagem<input id="f-character" type="text" maxlength="200"></label>
+        <label>Ascendência pretendida<input id="f-target_ascendancy" type="text" maxlength="200"></label>
+        <label>Referência<input id="f-reference" type="text" maxlength="200"></label>
+        <label class="wide">Habilidades principais (separadas por vírgula)<input id="f-main_skills" type="text"></label>
+      </div>
+      <div class="row">
+        <button id="save-build" class="primary">Salvar</button>
+        <button id="reload-build">Desfazer alterações</button>
+      </div>
+      <div id="build-result" class="result"></div>
+    </div>
+    <div class="card">
+      <h2>Histórico local</h2>
+      <p class="muted">Guarda neste computador os eventos do seu personagem que já saíram do Client.txt. O arquivo não sai daqui, mas os clientes de IA cadastrados podem receber parte desses eventos nas respostas.</p>
+      <div id="history-status"></div>
+      <div class="row">
+        <label class="inline">Retenção (meses) <input id="h-months" type="number" min="1" max="120" value="12"></label>
+        <button id="h-on" class="primary">Ligar / mudar retenção</button>
+        <button id="h-erase">Apagar eventos</button>
+        <button id="h-off" class="danger">Desligar e remover arquivo</button>
+      </div>
+      <div id="history-result" class="result"></div>
+    </div>
+    <div class="card">
+      <h2>Bases de dados</h2>
+      <p class="muted">De onde vem cada base e se ela corresponde ao jogo instalado. A janela só mostra; a rota da campanha se atualiza por comando, com <code>python -m exileintegration.data_sources atualizar guia</code>.</p>
+      <p id="poe2-state" class="muted"></p>
+      <div class="row"><button id="poe2-download" class="primary" hidden>Baixar o catálogo (POE2-MCP)</button></div>
+      <div id="poe2-result" class="result"></div>
+      <div id="bases"></div>
+    </div>
+    <div class="card">
+      <h2>Clientes de IA</h2>
+      <p class="muted">Cadastra o ExileIntegration nos clientes deste computador. Antes de gravar, a janela mostra o que muda.</p>
+      <div id="clients"></div>
+      <div id="clients-result" class="result"></div>
+      <h3>Extensão do Claude Desktop (.mcpb)</h3>
+      <p class="muted">Alternativa ao cadastro acima: gera um pacote que você abre pelo Claude Desktop, em Configurações, Extensões. Use só um dos dois, para as ferramentas não aparecerem em dobro. O pacote aponta para esta pasta e só serve neste computador.</p>
+      <div class="row"><button id="extension-build">Gerar pacote</button></div>
+      <div id="extension-result" class="result"></div>
+      <h3>ChatGPT Desktop</h3>
+      <p class="muted">Segundo a documentação da OpenAI, usa o mesmo cadastro do Codex CLI; não verificado neste computador. Se for preciso cadastrar à mão, escolha STDIO e use:</p>
+      <div id="clients-manual"></div>
+    </div>
+    <div class="card">
+      <h2>Privacidade e avisos</h2>
+      <p class="muted">O programa lê o log do jogo (Client.txt) neste computador, sem gravar nele, e esta janela não envia seus dados para a internet. Ela só acessa a rede se você pedir para baixar o catálogo, do GitHub.</p>
+      <p class="muted">Quando você cadastra um cliente de IA e conversa com ele, o que ele consulta vai para o provedor dessa IA: nome, classe e nível do personagem, áreas, mortes, horários de sessão, a build e os itens que você importou ou colou. Chat e nomes de outros jogadores não são enviados. Para parar, remova o cadastro em Clientes de IA.</p>
+      <p class="muted">This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Este produto não é afiliado à Grinding Gear Games nem endossado por ela.</p>
+    </div>
+    <div class="card">
+      <h2>Log do jogo</h2>
+      <div id="log-status"></div>
+      <p class="muted">Encontrado automaticamente nas bibliotecas da Steam e na pasta padrão da Grinding Gear Games. Para outro caminho, defina a variável de ambiente EXILE_CLIENT_LOG antes de abrir o programa.</p>
+    </div>
+  </section>
+</main>
+
+<div id="confirm" class="modal hidden">
+  <div class="modal-box">
+    <p id="confirm-text"></p>
+    <div class="row end">
+      <button id="confirm-no">Cancelar</button>
+      <button id="confirm-yes" class="danger">Confirmar</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

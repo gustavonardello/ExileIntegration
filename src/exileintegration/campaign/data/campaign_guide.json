@@ -1,0 +1,1213 @@
+{
+ "name": "Guia do Exilado — Campanha PoE2",
+ "version": "0.2.0",
+ "license": "MIT",
+ "copyright": "Copyright (c) 2026 Guia do Exilado contributors",
+ "steps": [
+  {
+   "id": "a1-01",
+   "act": 1,
+   "area": "g1_1",
+   "target": "g1_town",
+   "title": "Derrote The Bloated Miller",
+   "notes": [
+    "Siga a margem do rio até o moinho."
+   ]
+  },
+  {
+   "id": "a1-02",
+   "act": 1,
+   "area": "g1_town",
+   "target": "g1_2",
+   "title": "Fale com Renly e saia para Clearfell",
+   "notes": [
+    "Aproveite que está na cidade e veja o que há no(s) vendedor(es)."
+   ]
+  },
+  {
+   "id": "a1-05",
+   "act": 1,
+   "area": "g1_2",
+   "target": "g1_4",
+   "title": "Derrote Beira of the Rotten Pack",
+   "notes": [
+    "Ative o waypoint de Clearfell no caminho."
+   ]
+  },
+  {
+   "id": "a1-06",
+   "act": 1,
+   "area": "g1_4",
+   "target": "g1_5",
+   "title": "Ative o waypoint e siga o rio até The Red Vale",
+   "notes": [
+    "Anote a entrada de The Grim Tangle (cogumelos brilhantes) para depois."
+   ]
+  },
+  {
+   "id": "a1-07",
+   "act": 1,
+   "area": "g1_5",
+   "target": "g1_town",
+   "title": "Destrua os 3 obeliscos e pegue as runas",
+   "notes": [
+    "The Rust King guarda o último obelisco.",
+    "Volte à cidade por portal."
+   ]
+  },
+  {
+   "id": "a1-08",
+   "act": 1,
+   "area": "g1_town",
+   "target": "g1_4",
+   "title": "Entregue as runas a Renly",
+   "notes": [
+    "Use o waypoint para The Grelwood."
+   ]
+  },
+  {
+   "id": "a1-09",
+   "act": 1,
+   "area": "g1_4",
+   "target": "g1_6",
+   "title": "Quebre os 3 selos rúnicos na árvore antiga",
+   "notes": [
+    "Não precisa voltar à cidade: use o waypoint para The Grim Tangle e chame a Una lá."
+   ]
+  },
+  {
+   "id": "a1-11",
+   "act": 1,
+   "area": "g1_6",
+   "target": "g1_7",
+   "title": "Chame a Una e atravesse The Grim Tangle",
+   "notes": []
+  },
+  {
+   "id": "a1-12",
+   "act": 1,
+   "area": "g1_7",
+   "target": "g1_9",
+   "title": "Ative o waypoint e entre no Tomb of the Consort",
+   "notes": []
+  },
+  {
+   "id": "a1-13",
+   "act": 1,
+   "area": "g1_9",
+   "target": "g1_7",
+   "title": "Derrote Asinia e pegue a primeira chave",
+   "notes": []
+  },
+  {
+   "id": "a1-14",
+   "act": 1,
+   "area": "g1_7",
+   "target": "g1_8",
+   "title": "Entre no Mausoleum of the Praetor",
+   "notes": []
+  },
+  {
+   "id": "a1-15",
+   "act": 1,
+   "area": "g1_8",
+   "target": "g1_7",
+   "title": "Derrote Draven e pegue a segunda chave",
+   "notes": []
+  },
+  {
+   "id": "a1-16",
+   "act": 1,
+   "area": "g1_7",
+   "target": "g1_town",
+   "title": "Abra o portão e derrote Lachlann",
+   "notes": [
+    "Ele deixa um anel de recompensa.",
+    "Volte à cidade e fale com Una."
+   ]
+  },
+  {
+   "id": "a1-17",
+   "act": 1,
+   "area": "g1_town",
+   "target": "g1_11",
+   "title": "Fale com Una e vá para Hunting Grounds",
+   "notes": []
+  },
+  {
+   "id": "a1-18",
+   "act": 1,
+   "area": "g1_11",
+   "target": "g1_12",
+   "title": "Derrote The Crowbell e siga para Freythorn",
+   "notes": [
+    "Ative o waypoint e anote a entrada de Ogham Farmlands."
+   ]
+  },
+  {
+   "id": "a1-19",
+   "act": 1,
+   "area": "g1_12",
+   "target": "g1_13_1",
+   "title": "Complete os rituais e derrote The King in the Mists",
+   "notes": [
+    "Cada ritual concluído aponta para o próximo.",
+    "Use o waypoint para Ogham Farmlands."
+   ]
+  },
+  {
+   "id": "a1-20",
+   "act": 1,
+   "area": "g1_13_1",
+   "target": "g1_13_2",
+   "title": "Encontre o alaúde de Una e siga para Ogham Village",
+   "notes": [
+    "As estradas levam até a casa com o alaúde."
+   ]
+  },
+  {
+   "id": "a1-21",
+   "act": 1,
+   "area": "g1_13_2",
+   "target": "g1_14",
+   "title": "Derrote The Executioner",
+   "notes": [
+    "Pegue o waypoint da vila."
+   ]
+  },
+  {
+   "id": "a1-22",
+   "act": 1,
+   "area": "g1_14",
+   "target": "g1_15",
+   "title": "Atravesse as muralhas até Ogham Manor",
+   "notes": []
+  },
+  {
+   "id": "a1-23",
+   "act": 1,
+   "area": "g1_15",
+   "target": "g2_1",
+   "title": "Derrote Candlemass e o Count Geonor",
+   "notes": [
+    "Fim do Ato 1. Fale com os NPCs e embarque para o Ato 2."
+   ]
+  },
+  {
+   "id": "a2-01",
+   "act": 2,
+   "area": "g2_1",
+   "target": "g2_town",
+   "title": "Atravesse Vastiri Outskirts e derrote Rathbreaker",
+   "notes": []
+  },
+  {
+   "id": "a2-02",
+   "act": 2,
+   "area": "g2_town",
+   "target": "g2_10_1",
+   "title": "Fale com Zarka e siga para Mawdun Quarry",
+   "notes": [
+    "Use o mapa da caravana para viajar."
+   ]
+  },
+  {
+   "id": "a2-03",
+   "act": 2,
+   "area": "g2_10_1",
+   "target": "g2_10_2",
+   "title": "Atravesse a pedreira até Mawdun Mine",
+   "notes": []
+  },
+  {
+   "id": "a2-04",
+   "act": 2,
+   "area": "g2_10_2",
+   "target": "g2_town",
+   "title": "Derrote Rudja, the Dread Engineer",
+   "notes": []
+  },
+  {
+   "id": "a2-05",
+   "act": 2,
+   "area": "g2_town",
+   "target": "g2_2",
+   "title": "Viaje para Traitor's Passage",
+   "notes": []
+  },
+  {
+   "id": "a2-06",
+   "act": 2,
+   "area": "g2_2",
+   "target": "g2_town",
+   "title": "Derrote Balbala, the Traitor",
+   "notes": [
+    "Pegue o waypoint ao final."
+   ]
+  },
+  {
+   "id": "a2-07",
+   "act": 2,
+   "area": "g2_town",
+   "target": "g2_3",
+   "title": "Viaje para Halani Gates",
+   "notes": []
+  },
+  {
+   "id": "a2-08",
+   "act": 2,
+   "area": "g2_3",
+   "target": "g2_town",
+   "title": "Atravesse Halani Gates e enfrente Jamanra",
+   "notes": []
+  },
+  {
+   "id": "a2-09",
+   "act": 2,
+   "area": "g2_town",
+   "target": "g2_4_1",
+   "title": "Viaje para Keth",
+   "notes": []
+  },
+  {
+   "id": "a2-10",
+   "act": 2,
+   "area": "g2_4_1",
+   "target": "g2_4_2",
+   "title": "Derrote Kabala, Constrictor Queen",
+   "notes": []
+  },
+  {
+   "id": "a2-11",
+   "act": 2,
+   "area": "g2_4_2",
+   "target": "g2_4_3",
+   "title": "Atravesse Lost City até Buried Shrines",
+   "notes": []
+  },
+  {
+   "id": "a2-12",
+   "act": 2,
+   "area": "g2_4_3",
+   "target": "g2_town",
+   "title": "Derrote Azarian e pegue a Essence of Water",
+   "notes": []
+  },
+  {
+   "id": "a2-13",
+   "act": 2,
+   "area": "g2_town",
+   "target": "g2_5_1",
+   "title": "Viaje para Mastodon Badlands",
+   "notes": []
+  },
+  {
+   "id": "a2-14",
+   "act": 2,
+   "area": "g2_5_1",
+   "target": "g2_5_2",
+   "title": "Atravesse até The Bone Pits",
+   "notes": []
+  },
+  {
+   "id": "a2-15",
+   "act": 2,
+   "area": "g2_5_2",
+   "target": "g2_town",
+   "title": "Derrote Iktab e Ekbab e pegue o relicário",
+   "notes": []
+  },
+  {
+   "id": "a2-16",
+   "act": 2,
+   "area": "g2_town",
+   "target": "g2_6",
+   "title": "Viaje para Valley of the Titans",
+   "notes": []
+  },
+  {
+   "id": "a2-17",
+   "act": 2,
+   "area": "g2_6",
+   "target": "g2_7",
+   "title": "Ative o relicário e entre na Titan Grotto",
+   "notes": []
+  },
+  {
+   "id": "a2-18",
+   "act": 2,
+   "area": "g2_7",
+   "target": "g2_town",
+   "title": "Derrote Zalmarath, the Colossus",
+   "notes": []
+  },
+  {
+   "id": "a2-19",
+   "act": 2,
+   "area": "g2_town",
+   "target": "g2_8",
+   "title": "Viaje para Deshar",
+   "notes": []
+  },
+  {
+   "id": "a2-20",
+   "act": 2,
+   "area": "g2_8",
+   "target": "g2_9_1",
+   "title": "Encontre a carta final e siga o Path of Mourning",
+   "notes": []
+  },
+  {
+   "id": "a2-21",
+   "act": 2,
+   "area": "g2_9_1",
+   "target": "g2_9_2",
+   "title": "Suba até Spires of Deshar",
+   "notes": []
+  },
+  {
+   "id": "a2-22",
+   "act": 2,
+   "area": "g2_9_2",
+   "target": "g2_town",
+   "title": "Derrote Tor Gul, the Defiler",
+   "notes": []
+  },
+  {
+   "id": "a2-23",
+   "act": 2,
+   "area": "g2_town",
+   "target": "g2_12",
+   "title": "Prepare-se e vá para The Dreadnought",
+   "notes": []
+  },
+  {
+   "id": "a2-24",
+   "act": 2,
+   "area": "g2_12",
+   "target": "g3_1",
+   "title": "Derrote Jamanra, the Abomination",
+   "notes": [
+    "Fim do Ato 2."
+   ]
+  },
+  {
+   "id": "a3-01",
+   "act": 3,
+   "area": "g3_1",
+   "target": "g3_town",
+   "title": "Atravesse Sandswept Marsh",
+   "notes": []
+  },
+  {
+   "id": "a3-02",
+   "act": 3,
+   "area": "g3_town",
+   "target": "g3_3",
+   "title": "Fale com Alva e siga para Jungle Ruins",
+   "notes": []
+  },
+  {
+   "id": "a3-03",
+   "act": 3,
+   "area": "g3_3",
+   "target": "g3_2_1",
+   "title": "Derrote Mighty Silverfist",
+   "notes": []
+  },
+  {
+   "id": "a3-05",
+   "act": 3,
+   "area": "g3_2_1",
+   "target": "g3_5",
+   "title": "Atravesse Infested Barrens até Chimeral Wetlands",
+   "notes": [
+    "Anote a entrada de Jiquani's Machinarium."
+   ]
+  },
+  {
+   "id": "a3-06",
+   "act": 3,
+   "area": "g3_5",
+   "target": "g3_6_1",
+   "title": "Derrote Xyclucian, the Chimera",
+   "notes": []
+  },
+  {
+   "id": "a3-07",
+   "act": 3,
+   "area": "g3_6_1",
+   "target": "g3_6_2",
+   "title": "Derrote Blackjaw e pegue os Small Soul Cores",
+   "notes": []
+  },
+  {
+   "id": "a3-08",
+   "act": 3,
+   "area": "g3_6_2",
+   "target": "g3_town",
+   "title": "Derrote Zicoatl e pegue o medalhão",
+   "notes": []
+  },
+  {
+   "id": "a3-11",
+   "act": 3,
+   "area": "g3_town",
+   "target": "g3_2_2",
+   "title": "Viaje para Matlan Waterways",
+   "notes": []
+  },
+  {
+   "id": "a3-12",
+   "act": 3,
+   "area": "g3_2_2",
+   "target": "g3_8",
+   "title": "Abra as comportas e siga para Drowned City",
+   "notes": []
+  },
+  {
+   "id": "a3-13",
+   "act": 3,
+   "area": "g3_8",
+   "target": "g3_11",
+   "title": "Encontre a entrada de Apex of Filth",
+   "notes": []
+  },
+  {
+   "id": "a3-14",
+   "act": 3,
+   "area": "g3_11",
+   "target": "g3_8",
+   "title": "Derrote The Queen of Filth",
+   "notes": []
+  },
+  {
+   "id": "a3-15",
+   "act": 3,
+   "area": "g3_8",
+   "target": "g3_12",
+   "title": "Siga para Temple of Kopec",
+   "notes": []
+  },
+  {
+   "id": "a3-16",
+   "act": 3,
+   "area": "g3_12",
+   "target": "g3_14",
+   "title": "Derrote Ketzuli, High Priest of the Sun",
+   "notes": []
+  },
+  {
+   "id": "a3-17",
+   "act": 3,
+   "area": "g3_14",
+   "target": "g3_16",
+   "title": "Derrote Viper Napuatzi em Utzaal",
+   "notes": []
+  },
+  {
+   "id": "a3-18",
+   "act": 3,
+   "area": "g3_16",
+   "target": "g3_17",
+   "title": "Atravesse Aggorat até Black Chambers",
+   "notes": []
+  },
+  {
+   "id": "a3-19",
+   "act": 3,
+   "area": "g3_17",
+   "target": "g4_town",
+   "title": "Derrote Doryani",
+   "notes": [
+    "Fim do Ato 3."
+   ]
+  },
+  {
+   "id": "a4-01",
+   "act": 4,
+   "area": "g4_town",
+   "target": "g4_1_1",
+   "title": "Explore Kingsmarch e pegue o barco para Isle of Kin",
+   "notes": []
+  },
+  {
+   "id": "a4-02",
+   "act": 4,
+   "area": "g4_1_1",
+   "target": "g4_1_2",
+   "title": "Atravesse Isle of Kin até Volcanic Warrens",
+   "notes": []
+  },
+  {
+   "id": "a4-03",
+   "act": 4,
+   "area": "g4_1_2",
+   "target": "g4_town",
+   "title": "Conclua Volcanic Warrens",
+   "notes": []
+  },
+  {
+   "id": "a4-04",
+   "act": 4,
+   "area": "g4_town",
+   "target": "g4_2_1",
+   "title": "Navegue para Kedge Bay",
+   "notes": []
+  },
+  {
+   "id": "a4-05",
+   "act": 4,
+   "area": "g4_2_1",
+   "target": "g4_2_2",
+   "title": "Atravesse Kedge Bay até Journey's End",
+   "notes": []
+  },
+  {
+   "id": "a4-06",
+   "act": 4,
+   "area": "g4_2_2",
+   "target": "g4_town",
+   "title": "Conclua Journey's End",
+   "notes": []
+  },
+  {
+   "id": "a4-07",
+   "act": 4,
+   "area": "g4_town",
+   "target": "g4_3_1",
+   "title": "Navegue para Whakapanu Island",
+   "notes": []
+  },
+  {
+   "id": "a4-08",
+   "act": 4,
+   "area": "g4_3_1",
+   "target": "g4_3_2",
+   "title": "Atravesse até Singing Caverns",
+   "notes": []
+  },
+  {
+   "id": "a4-09",
+   "act": 4,
+   "area": "g4_3_2",
+   "target": "g4_town",
+   "title": "Conclua Singing Caverns",
+   "notes": []
+  },
+  {
+   "id": "a4-10",
+   "act": 4,
+   "area": "g4_town",
+   "target": "g4_5_1",
+   "title": "Navegue para Abandoned Prison",
+   "notes": []
+  },
+  {
+   "id": "a4-11",
+   "act": 4,
+   "area": "g4_5_1",
+   "target": "g4_5_2",
+   "title": "Atravesse até Solitary Confinement",
+   "notes": []
+  },
+  {
+   "id": "a4-12",
+   "act": 4,
+   "area": "g4_5_2",
+   "target": "g4_town",
+   "title": "Conclua Solitary Confinement",
+   "notes": []
+  },
+  {
+   "id": "a4-13",
+   "act": 4,
+   "area": "g4_town",
+   "target": "g4_7",
+   "title": "Navegue para Shrike Island",
+   "notes": []
+  },
+  {
+   "id": "a4-14",
+   "act": 4,
+   "area": "g4_7",
+   "target": "g4_town",
+   "title": "Conclua Shrike Island",
+   "notes": []
+  },
+  {
+   "id": "a4-15",
+   "act": 4,
+   "area": "g4_town",
+   "target": "g4_4_1",
+   "title": "Navegue para Eye of Hinekora",
+   "notes": []
+  },
+  {
+   "id": "a4-16",
+   "act": 4,
+   "area": "g4_4_1",
+   "target": "g4_4_2",
+   "title": "Atravesse até Halls of the Dead",
+   "notes": []
+  },
+  {
+   "id": "a4-17",
+   "act": 4,
+   "area": "g4_4_2",
+   "target": "g4_town",
+   "title": "Conclua Halls of the Dead",
+   "notes": []
+  },
+  {
+   "id": "a4-18",
+   "act": 4,
+   "area": "g4_town",
+   "target": "g4_8b",
+   "title": "Navegue para Arastas",
+   "notes": []
+  },
+  {
+   "id": "a4-19",
+   "act": 4,
+   "area": "g4_8b",
+   "target": "g4_10",
+   "title": "Atravesse Arastas até The Excavation",
+   "notes": []
+  },
+  {
+   "id": "a4-20",
+   "act": 4,
+   "area": "g4_10",
+   "target": "g4_11_1b",
+   "title": "Atravesse a escavação até Ngakanu",
+   "notes": []
+  },
+  {
+   "id": "a4-21",
+   "act": 4,
+   "area": "g4_11_1b",
+   "target": "g4_11_2",
+   "title": "Atravesse Ngakanu até Heart of the Tribe",
+   "notes": []
+  },
+  {
+   "id": "a4-22",
+   "act": 4,
+   "area": "g4_11_2",
+   "target": "g5_1",
+   "title": "Conclua Heart of the Tribe",
+   "notes": [
+    "Fim do Ato 4. Volte a Kingsmarch e siga para Oriath Harbour (Ato 5)."
+   ]
+  },
+  {
+   "id": "a5-01",
+   "act": 5,
+   "area": "g5_1",
+   "target": "g5_town",
+   "title": "Salve Cedrus e derrote Odyg, the Watch Sergeant",
+   "notes": []
+  },
+  {
+   "id": "a5-02",
+   "act": 5,
+   "area": "g5_town",
+   "target": "g5_2",
+   "title": "Fale com os NPCs em The Hideaway e siga para Slums of Theopolis",
+   "notes": [
+    "Pegue as missões iniciais com Cedrus e Elwynian."
+   ]
+  },
+  {
+   "id": "a5-03",
+   "act": 5,
+   "area": "g5_2",
+   "target": "g5_3_1",
+   "title": "Atravesse Slums of Theopolis até The Cisterns",
+   "notes": [
+    "Slums of Theopolis não tem waypoint; siga direto até a descida para The Cisterns."
+   ]
+  },
+  {
+   "id": "a5-04",
+   "act": 5,
+   "area": "g5_3_1",
+   "target": "g5_5",
+   "title": "Derrote The Vermin Lord e siga para Plaza of Patrons",
+   "notes": []
+  },
+  {
+   "id": "a5-05",
+   "act": 5,
+   "area": "g5_5",
+   "target": "g5_7",
+   "title": "Sinalize para Cedrus e siga para Eternal Pantheon",
+   "notes": []
+  },
+  {
+   "id": "a5-06",
+   "act": 5,
+   "area": "g5_7",
+   "target": "g5_8_1",
+   "title": "Resolva o puzzle do Eternal Pantheon e siga para The Hallowed Tombs",
+   "notes": [
+    "Interaja com os altares no fundo da catedral e derrote Phanos, Last Disciple of Auria."
+   ]
+  },
+  {
+   "id": "a5-07",
+   "act": 5,
+   "area": "g5_8_1",
+   "target": "g5_9",
+   "title": "Atravesse The Hallowed Tombs até Gardens of Cecilia",
+   "notes": []
+  },
+  {
+   "id": "a5-08",
+   "act": 5,
+   "area": "g5_9",
+   "target": "g5_10",
+   "title": "Atravesse Gardens of Cecilia até Fallen Estates",
+   "notes": [
+    "Acompanhar a borda externa facilita encontrar a saída nos trechos de labirinto."
+   ]
+  },
+  {
+   "id": "a5-09",
+   "act": 5,
+   "area": "g5_10",
+   "target": "g5_11",
+   "title": "Atravesse Fallen Estates até Estate of the High Templar",
+   "notes": []
+  },
+  {
+   "id": "a5-10",
+   "act": 5,
+   "area": "g5_11",
+   "target": "g5_12",
+   "title": "Derrote Siro, the Tortured Beast e desça para The Undercroft",
+   "notes": []
+  },
+  {
+   "id": "a5-11",
+   "act": 5,
+   "area": "g5_12",
+   "target": "g5_13",
+   "title": "Atravesse The Undercroft até Cradle of the Nine",
+   "notes": []
+  },
+  {
+   "id": "a5-12",
+   "act": 5,
+   "area": "g5_13",
+   "target": "g5_14",
+   "title": "Derrote Paulius, Protector of the Nine e siga para The Procession Hall",
+   "notes": []
+  },
+  {
+   "id": "a5-13",
+   "act": 5,
+   "area": "g5_14",
+   "target": "g5_15",
+   "title": "Derrote Nero, Pontifex of Utopia e siga para Noble Terraces",
+   "notes": []
+  },
+  {
+   "id": "a5-14",
+   "act": 5,
+   "area": "g5_15",
+   "target": "g5_16",
+   "title": "Atravesse Noble Terraces até Square of the Saviour",
+   "notes": []
+  },
+  {
+   "id": "a5-15",
+   "act": 5,
+   "area": "g5_16",
+   "target": "g6_town",
+   "title": "Derrote Lumerius, the Saviour",
+   "notes": [
+    "Luta em duas fases: priorize Lightning Resistance e Fire Resistance no cap e guarde o dodge roll para os slams no chão.",
+    "Fim do Ato 5. Depois da luta, siga para All That Remains (Ato 6)."
+   ]
+  },
+  {
+   "id": "a6-01",
+   "act": 6,
+   "area": "g6_town",
+   "target": "g6_1",
+   "title": "Fale com The Hooded One em All That Remains e siga para Corrupted Expanse",
+   "notes": []
+  },
+  {
+   "id": "a6-02",
+   "act": 6,
+   "area": "g6_1",
+   "target": "g6_5",
+   "title": "Conclua os três sonhos a partir de Corrupted Expanse e entre em Oriana's Dream",
+   "notes": [
+    "Asala's Dream, Doryani's Dream e Tavakai's Dream podem ser feitos em qualquer ordem: derrote o chefe de cada um e abra o casulo.",
+    "Chefes: Asala, the Divine Sekhema; Doryani, the Prodigium; Tavakai, the Ngakuramakoi.",
+    "Com os três feitos, fale com The Hooded One em Corrupted Expanse para abrir Oriana's Dream."
+   ]
+  },
+  {
+   "id": "a6-03",
+   "act": 6,
+   "area": "g6_5",
+   "target": "g6_6_1",
+   "title": "Derrote Oriana, the Fractured e siga para Domain of the Beast",
+   "notes": [
+    "Aguarde o Book of Specialisation cair após a luta e use-o antes de sair."
+   ]
+  },
+  {
+   "id": "a6-04",
+   "act": 6,
+   "area": "g6_6_1",
+   "target": "g6_6_2",
+   "title": "Atravesse Domain of the Beast até Nexus of Nightmare",
+   "notes": [
+    "Garanta todas as resistências elementais (Fogo, Gelo e Raio) no cap antes de enfrentar o chefe final."
+   ]
+  },
+  {
+   "id": "a6-05",
+   "act": 6,
+   "area": "g6_6_2",
+   "target": "g_endgame_town",
+   "title": "Derrote The Beast e siga para Ziggurat Refuge",
+   "notes": [
+    "Luta em três formas com alto dano físico e elemental (Fogo, Gelo e Raio).",
+    "Depois da luta, fale com Doryani e use o Book of Specialisation antes de sair.",
+    "Fim da campanha: em Ziggurat Refuge começam os mapas."
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "act": 1,
+   "kind": "resist",
+   "title": "+10% Cold Resistance",
+   "area": "g1_2",
+   "where": "Clearfell",
+   "how": "Derrote Beira of the Rotten Pack e use a Head of the Winter Wolf.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 1,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g1_11",
+   "where": "Hunting Grounds",
+   "how": "Derrote The Crowbell e use o Book of Specialisation.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 1,
+   "kind": "spirit",
+   "title": "+30 Spirit",
+   "area": "g1_12",
+   "where": "Freythorn",
+   "how": "Faça os três rituais da área e o ritual final. Derrote The King in the Mists e use o Gembloom Skull. Ele também dá uma Uncut Spirit Gem nível 4.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 1,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g1_13_1",
+   "where": "Ogham Farmlands",
+   "how": "Pegue Una's Lute na cabana, entregue pra Una em Clearfell Encampment e use o Book of Specialisation.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 1,
+   "kind": "vitals",
+   "title": "+20 Maximum Life",
+   "area": "g1_15",
+   "where": "Ogham Manor",
+   "how": "No primeiro andar, interaja com o Psalm of Madness. Derrote Candlemass, the Living Rite e use a Candlemass' Essence.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 1,
+   "kind": "other",
+   "title": "Salvage Bench",
+   "area": "g1_13_2",
+   "where": "Ogham Village",
+   "how": "Pegue as Smithing Tools e entregue pro Renly em Clearfell Encampment.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 2,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g2_4_1",
+   "where": "Keth",
+   "how": "Derrote Kabala, Constrictor Queen e use o Book of Specialisation. Aproveite pra pegar o Kabala Clan Relic, que cai dos inimigos da área. Ele também pode cair em The Lost City.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 2,
+   "kind": "other",
+   "title": "Sun Clan Relic",
+   "area": "g2_5_2",
+   "where": "The Bone Pits",
+   "how": "Mate os inimigos do Sun Clan até cair a relíquia. Leve as duas relíquias pro altar no Valley of the Titans.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 2,
+   "kind": "choice",
+   "title": "+1 Charm Slot e bônus de Charm",
+   "area": "g2_6",
+   "where": "Valley of the Titans",
+   "how": "Coloque o Kabala Clan Relic e o Sun Clan Relic no altar perto do waypoint. Você ganha +1 Charm Slot e escolhe um dos efeitos abaixo. Dá pra trocar o efeito voltando ao altar.",
+   "options": [
+    "30% increased Charm Charges gained",
+    "30% increased Charm Effect Duration"
+   ],
+   "warning": null
+  },
+  {
+   "act": 2,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g2_8",
+   "where": "Deshar",
+   "how": "Pegue a Final Letter no Fallen Dekhara, na base de uma das torres funerárias. Entregue a carta pra Shambrin na Ardura Caravan e use o Book of Specialisation.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 2,
+   "kind": "resist",
+   "title": "+10% Lightning Resistance",
+   "area": "g2_9_2",
+   "where": "The Spires of Deshar",
+   "how": "Interaja com o santuário Sisters of Garukhan pra receber o bônus.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 3,
+   "kind": "other",
+   "title": "Lesser Jeweller's Orb",
+   "area": "g3_1",
+   "where": "Sandswept Marsh",
+   "how": "Encontre o Orok Campfire e abra o Basket pra pegar o Orb garantido.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 3,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g3_3",
+   "where": "Jungle Ruins",
+   "how": "Derrote Mighty Silverfist e use o Book of Specialisation.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 3,
+   "kind": "choice",
+   "title": "Poção permanente à escolha",
+   "area": "g3_4",
+   "where": "The Venom Crypts",
+   "how": "Pegue o Corpse-snake Venom no cadáver em Den of the Serpent Priestess. Entregue pra Servi em Ziggurat Encampment, escolha uma poção e use-a.",
+   "options": [
+    "Stone · 25% increased Stun Threshold",
+    "Veil · 30% increased Elemental Ailment Threshold",
+    "Clarity · 25% increased Mana Regeneration Rate"
+   ],
+   "warning": "A escolha é definitiva. Confira o que sua build precisa antes de escolher."
+  },
+  {
+   "act": 3,
+   "kind": "resist",
+   "title": "+10% Fire Resistance",
+   "area": "g3_6_1",
+   "where": "Jiquani's Machinarium",
+   "how": "Use um Small Soul Core pra abrir The Oubliette. Derrote Blackjaw, the Remnant e use The Flame Core.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 3,
+   "kind": "spirit",
+   "title": "+30 Spirit",
+   "area": "g3_7",
+   "where": "The Azak Bog",
+   "how": "Derrote Ignagduk, the Bog Witch e use o Gemrot Skull. Ele também dá uma Uncut Spirit Gem nível 10.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 3,
+   "kind": "other",
+   "title": "Forgemaster's Bench",
+   "area": "g3_9",
+   "where": "The Molten Vault",
+   "how": "Derrote Mektul, the Forgemaster e entregue The Hammer of Kamasa pro Oswald em Ziggurat Encampment.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 3,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g3_16",
+   "where": "Aggorat",
+   "how": "Pegue o Sacrificial Heart dos inimigos em Utzaal ou Aggorat. No altar de Blood Sacrifice, pegue a Sacrificial Dagger, coloque o coração no altar e interaja pra sacrificá-lo.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 4,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g4_2_2",
+   "where": "Journey's End",
+   "how": "Derrote Omniphobia, Fear Manifest na quest Dark Mists. Fale com Tujen em Kingsmarch e use o Mist-shrouded Tome.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 4,
+   "kind": "vitals",
+   "title": "5% increased maximum Mana",
+   "area": "g4_4_1",
+   "where": "Eye of Hinekora",
+   "how": "Passe pelos três testes e preste respeito a Navali no Silent Hall. Você também recebe uma Greater Mind Rune.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 4,
+   "kind": "choice",
+   "title": "3 tatuagens permanentes",
+   "area": "g4_4_2",
+   "where": "Halls of the Dead",
+   "how": "Complete os três testes. Em cada um, leve a Blank Tattoo ao Totem of Hinekora, escolha um bônus e use a tatuagem.",
+   "options": [
+    "Tawhoa: +5 Dexterity ou +5% Lightning Resistance",
+    "Tasalio: +5 Intelligence ou +5% Cold Resistance",
+    "Ngamahu: +5 Strength ou +5% Fire Resistance"
+   ],
+   "warning": "As três escolhas são definitivas."
+  },
+  {
+   "act": 4,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g4_4_2",
+   "where": "Halls of the Dead",
+   "how": "Trial of the Ancestors: derrote Yama The White em Halls of the Dead e pegue a Silver Coin. Atravesse o portal, fale com Navali, receba a Tattoo of Hinekora e use-a.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 4,
+   "kind": "choice",
+   "title": "Bônus de Flask à escolha",
+   "area": "g4_5_1",
+   "where": "Abandoned Prison",
+   "how": "Use a Chapel Key pra abrir The Chapel. Na Goddess of Justice, escolha um bônus. Dá pra trocar voltando à estátua.",
+   "options": [
+    "30% increased Life Recovery from Flasks",
+    "30% increased Mana Recovery from Flasks"
+   ],
+   "warning": null
+  },
+  {
+   "act": 4,
+   "kind": "choice",
+   "title": "Bônus de defesa à escolha",
+   "area": "g4_3_1",
+   "where": "Whakapanu Island",
+   "how": "Derrote The Great White One e entregue o Shark Fin pra Kaimana em Ngakanu ou Kingsmarch, conforme seu progresso. Escolha uma Lesson e use-a.",
+   "options": [
+    "Kaom's Lesson: 30% increased Global Armour, Evasion and Energy Shield",
+    "Rakiata's Lesson: 15% of Armour also applies to Elemental Damage, Gain Deflection Rating equal to 12% of Evasion Rating e 12% faster start of Energy Shield Recharge"
+   ],
+   "warning": "A escolha da Lesson é definitiva."
+  },
+  {
+   "act": 5,
+   "kind": "vitals",
+   "title": "+5% increased maximum Life",
+   "area": "g5_3_1",
+   "where": "The Cisterns",
+   "how": "Destrua os Roach Nests na roda d'água na quest Restoring the Supply. Fale com Elwynian em The Hideaway e use a Mysterious Vial.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 5,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g5_6",
+   "where": "The Grand Arena",
+   "how": "Entre na área opcional saindo de Plaza of Patrons, derrote Thrax, Cyclops of Trarthus, entregue a quest Dear Veronica na cidade e use o Book of Specialisation.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 5,
+   "kind": "spirit",
+   "title": "+40 Spirit",
+   "area": "g5_8_2",
+   "where": "Blighted Crypt",
+   "how": "Entre na área opcional saindo de The Hallowed Tombs, destrua o Heart of the Blight na quest The Blighted e use o Gemcrust Skull.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 5,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g5_4",
+   "where": "Den of Pleasure",
+   "how": "Entre na área opcional saindo de Fallen Estates, derrote Armando, the Showman na quest Pleasure and Pain e use o Book of Specialisation.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 6,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g6_5",
+   "where": "Oriana's Dream",
+   "how": "Depois dos três sonhos, derrote Oriana, the Fractured, espere o Book of Specialisation cair e use-o antes de sair.",
+   "options": [],
+   "warning": null
+  },
+  {
+   "act": 6,
+   "kind": "passive",
+   "title": "+2 pontos passivos",
+   "area": "g6_6_2",
+   "where": "Nexus of Nightmare",
+   "how": "Derrote The Beast, fale com Doryani e use o Book of Specialisation.",
+   "options": [],
+   "warning": null
+  }
+ ],
+ "source": {
+  "repository": "zahduk/guia-do-exilado",
+  "commit": "bea264b833f3d8ebe13868aa77c12e8c310067a0",
+  "published_at": "2026-12-19T09:01:48Z",
+  "updated_at": "2026-12-19T17:38:10+00:00"
+ }
+}

@@ -1,0 +1,31 @@
+# Ambientes e caches
+.venv*/
+__pycache__/
+*.pyc
+*.egg-info/
+/build/
+node_modules/
+*.stackdump
+
+# Dados do usuário: build, plano importado, cópias, histórico
+/config/
+/data/
+*.bak-*
+
+# Provas de conceito, evidências de teste e a cópia do POE2-MCP (AGPL, baixada à parte)
+/poc/
+/evidence/
+
+# Leitura dos arquivos do jogo e nomes da Grinding Gear Games: só uso local
+/tools/
+src/exileintegration/catalog/data/game_names.json
+src/exileintegration/data_sources/extractor.py
+scripts/build_game_names.py
+tests/unit/test_names_13_1.py
+tests/unit/test_extractor_18.py
+
+# Documentos internos de cada etapa; só os guias de uso são publicados
+/docs/*
+!docs/INSTALACAO.md
+!docs/CLIENTES.md
+!docs/PRIVACIDADE.md
